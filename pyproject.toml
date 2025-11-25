@@ -1,0 +1,65 @@
+[project]
+name = "modern-rpn"
+version = "0.1.0"
+description = "A modern Reverse Polish Notation (RPN) solver library."
+readme = "README.md"
+authors = [
+    { name = "Cursor Agent", email = "cursoragent@cursor.com" }
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/modern_rpn"]
+
+[tool.pytest.ini_options]
+addopts = "--cov=modern_rpn --cov-report=term-missing"
+testpaths = ["tests"]
+
+[tool.pyright]
+include = ["src"]
+exclude = ["**/node_modules", "**/__pycache__"]
+defineConstant = { DEBUG = true }
+stubPath = "src/stubs"
+venv = ".venv"
+reportMissingImports = true
+reportMissingTypeStubs = false
+pythonVersion = "3.10"
+pythonPlatform = "Linux"
+executionEnvironments = [
+  { root = "src" }
+]
+typeCheckingMode = "strict"
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "D203", # 1 blank line required before class docstring (incompatible with D211)
+    "D213", # Multi-line docstring summary should start at the second line (incompatible with D212)
+    "COM812", # Trailing comma missing (conflicts with formatter)
+    "ISC001", # Implicitly concatenated string literals on one line (conflicts with formatter)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "D", "ANN", "SLF001", "PLR2004"] # Allow assert, ignore docstrings/annotations in tests
+"src/modern_rpn/__init__.py" = ["F401"] # Allow unused imports in init
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[dependency-groups]
+dev = [
+    "mkdocs-material>=9.7.0",
+    "mkdocstrings[python]>=0.30.1",
+]

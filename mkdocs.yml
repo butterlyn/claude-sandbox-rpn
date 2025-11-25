@@ -1,0 +1,8 @@
+site_name: Modern RPN
+theme:
+  name: material
+plugins:
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
