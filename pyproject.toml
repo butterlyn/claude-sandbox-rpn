@@ -1,0 +1,89 @@
+[project]
+name = "modern-rpn"
+version = "0.1.0"
+description = "Type-safe Reverse Polish Notation evaluation library built with modern tooling."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Cursor Agent", email = "cursoragent@cursor.com" }
+]
+requires-python = ">=3.10,<3.15"
+keywords = ["reverse-polish-notation", "rpn", "calculator", "decimal", "uv"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "typing-extensions>=4.15.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/nicholasbutterly/modern-rpn"
+Documentation = "https://nicholasbutterly.github.io/modern-rpn/"
+Repository = "https://github.com/nicholasbutterly/modern-rpn"
+Issues = "https://github.com/nicholasbutterly/modern-rpn/issues"
+
+[build-system]
+requires = ["uv_build>=0.9.11,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "coverage[toml]>=7.12.0",
+    "pyright>=1.1.407",
+    "pytest>=9.0.1",
+    "pytest-cov>=7.0.0",
+    "ruff>=0.14.6",
+]
+docs = [
+    "zensical>=0.0.9",
+]
+
+[tool.pytest.ini_options]
+addopts = "--maxfail=1 --strict-config --strict-markers --cov=modern_rpn --cov-report=term-missing --cov-report=xml"
+filterwarnings = ["error"]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["modern_rpn"]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+fail_under = 98
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "D203",  # numpy docstring convention conflicts with D211
+    "D213",  # numpy docstring convention conflicts with D212
+    "COM812",  # incompatible with Ruff formatter
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["modern_rpn"]
+combine-as-imports = true
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101"]

@@ -1,0 +1,38 @@
+[project]
+site_name = "modern-rpn"
+site_description = "A fully typed Reverse Polish Notation engine with modern tooling."
+site_author = "Nicholas Butterly"
+site_url = "https://nicholasbutterly.github.io/modern-rpn/"
+copyright = """
+Copyright &copy; 2025 Nicholas Butterly
+"""
+nav = [
+  { "Overview" = "index.md" },
+  { "Usage" = "usage.md" },
+  { "API Reference" = "reference.md" },
+]
+
+[project.theme]
+language = "en"
+features = [
+  "announce.dismiss",
+  "content.code.copy",
+  "content.code.annotate",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.top",
+  "navigation.footer",
+  "navigation.path",
+  "search.highlight",
+  "toc.integrate",
+]
+
+[[project.theme.palette]]
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
