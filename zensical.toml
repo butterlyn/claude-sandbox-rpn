@@ -1,0 +1,39 @@
+[project]
+site_name = "Modern RPN"
+site_description = "A typed, TDD-friendly Reverse Polish Notation evaluator."
+site_author = "Nicholas Butterly"
+site_url = "https://butterlyn.github.io/claude-sandbox-rpn"
+repo_url = "https://github.com/butterlyn/claude-sandbox-rpn"
+repo_name = "butterlyn/claude-sandbox-rpn"
+copyright = """
+Copyright © 2025 Nicholas Butterly
+"""
+nav = [
+  { Overview = "index.md" },
+  { Usage = [
+      { "Quick Start" = "usage.md" },
+      { API = "api.md" },
+      { "Design Notes" = "architecture.md" },
+    ]
+  },
+  { Contributing = "contributing.md" },
+]
+
+[project.theme]
+features = [
+  "announce.dismiss",
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.top",
+  "navigation.sections",
+  "search.highlight",
+]
+palette = [
+  { scheme = "default", toggle.icon = "lucide/sun", toggle.name = "Switch to dark mode" },
+  { scheme = "slate", toggle.icon = "lucide/moon", toggle.name = "Switch to light mode" },
+]
+
+[project.extra]
+social = [
+  { icon = "fontawesome/brands/github", link = "https://github.com/butterlyn/claude-sandbox-rpn" },
+]

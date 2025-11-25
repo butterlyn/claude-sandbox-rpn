@@ -1,0 +1,7 @@
+{
+  "typeCheckingMode": "strict",
+  "pythonVersion": "3.10",
+  "include": ["src", "tests"],
+  "ignore": [],
+  "reportMissingTypeStubs": false
+}
