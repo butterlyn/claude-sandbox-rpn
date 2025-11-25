@@ -1,0 +1,21 @@
+site:
+  name: RPN Calc
+  description: A modern, well-tested Reverse Polish Notation calculator library
+  repo_url: https://github.com/yourusername/rpn-calc
+  edit_uri: blob/main/docs/
+
+theme:
+  primary_color: "#2563eb"
+  accent_color: "#7c3aed"
+
+nav:
+  - Home: index.md
+  - Getting Started: getting-started.md
+  - API Reference: api.md
+  - Examples: examples.md
+  - Contributing: contributing.md
+
+plugins:
+  - search
+  - api_docs:
+      source_dir: ../src/rpn_calc
