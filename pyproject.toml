@@ -1,0 +1,161 @@
+[project]
+name = "rpn-calc"
+version = "0.1.0"
+description = "A modern Reverse Polish Notation calculator library for Python"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "RPN Calc Contributors" }]
+keywords = ["rpn", "calculator", "reverse-polish-notation", "math", "expression"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Typing :: Typed",
+]
+requires-python = ">=3.10,<3.15"
+dependencies = []
+
+[project.urls]
+Documentation = "https://github.com/rpn-calc/rpn-calc"
+Repository = "https://github.com/rpn-calc/rpn-calc"
+Issues = "https://github.com/rpn-calc/rpn-calc/issues"
+Changelog = "https://github.com/rpn-calc/rpn-calc/blob/main/CHANGELOG.md"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rpn_calc"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.8.0",
+    "pyright>=1.1.380",
+    "zensical>=0.0.9",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "-ra",
+    "--cov=src/rpn_calc",
+    "--cov-report=term-missing",
+    "--cov-report=html",
+    "--cov-fail-under=95",
+]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.coverage.run]
+source = ["src/rpn_calc"]
+branch = true
+parallel = true
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
+    "@overload",
+    "raise NotImplementedError",
+    # Version-specific code branches
+    "if sys.version_info",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    # Allow non-abstract empty methods in abstract base classes
+    "B027",
+    # Allow boolean positional values in function calls (e.g., `dict.get(key, False)`)
+    "FBT003",
+    # Ignore checks for possible passwords
+    "S105", "S106", "S107",
+    # Ignore complexity
+    "C901", "PLR0911", "PLR0912", "PLR0913", "PLR0915",
+    # Allow print statements (we don't use logging)
+    "T201",
+    # Allow magic value comparisons
+    "PLR2004",
+    # Allow TODO comments
+    "TD002", "TD003", "FIX002",
+    # These conflict with ruff formatter
+    "W191", "E111", "E114", "E117", "D206", "D300", "Q000", "Q001", "Q002", "Q003", "COM812", "COM819", "ISC001", "ISC002",
+    # Allow assert in tests
+    "S101",
+    # Don't require self in first position for type stubs
+    "PYI034",
+    # Allow Decimal() calls without explicit string
+    "S608",
+    # Allow annotations without future imports (3.10+)
+    "FA100", "FA102",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*" = [
+    "PLR2004",  # Magic value used in comparison
+    "S101",     # Use of assert detected
+    "ARG",      # Unused function args (fixtures)
+    "FBT",      # Boolean positional arg in function definition
+    "PT011",    # pytest.raises() too broad
+    "D",        # Docstrings not required in tests (we use docstrings for test descriptions)
+    "ANN",      # Annotations not strictly required in tests
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["rpn_calc"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.pyright]
+pythonVersion = "3.10"
+typeCheckingMode = "strict"
+include = ["src", "tests"]
+exclude = ["**/__pycache__", ".venv", "build", "dist"]
+reportMissingImports = true
+reportMissingTypeStubs = false
+reportUnusedImport = true
+reportUnusedClass = true
+reportUnusedFunction = true
+reportUnusedVariable = true
+reportDuplicateImport = true
+reportPrivateUsage = true
+reportConstantRedefinition = true
+reportIncompatibleMethodOverride = true
+reportIncompatibleVariableOverride = true
+reportInconsistentConstructor = true
+reportOverlappingOverload = true
+reportUninitializedInstanceVariable = true
+reportCallInDefaultInitializer = true
+reportUnnecessaryIsInstance = true
+reportUnnecessaryCast = true
+reportUnnecessaryComparison = true
+reportUnnecessaryContains = true
+reportAssertAlwaysTrue = true
+reportSelfClsParameterName = true
+reportImplicitStringConcatenation = false
+reportUnusedCallResult = false
+reportPropertyTypeMismatch = true
