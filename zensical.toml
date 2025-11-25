@@ -1,0 +1,90 @@
+# Zensical Documentation Configuration
+# For more information, see: https://zensical.org/docs/
+
+[project]
+site_name = "RPN Calc"
+site_url = "https://example.github.io/rpn-calc/"
+site_description = "A modern Python library for solving Reverse Polish Notation (RPN) expressions"
+
+[project.repository]
+name = "example/rpn-calc"
+url = "https://github.com/example/rpn-calc"
+edit_uri = "https://github.com/example/rpn-calc/edit/main/docs/"
+
+[project.author]
+name = "RPN Calc Contributors"
+
+# Theme configuration
+[theme]
+name = "material"
+features = [
+    "content.code.annotate",
+    "content.code.copy",
+    "content.tabs.link",
+    "navigation.footer",
+    "navigation.indexes",
+    "navigation.sections",
+    "navigation.tabs",
+    "navigation.top",
+    "search.highlight",
+    "toc.follow",
+]
+
+[theme.palette]
+scheme = "default"
+primary = "indigo"
+accent = "indigo"
+
+[theme.palette.dark]
+scheme = "slate"
+primary = "indigo"
+accent = "orange"
+
+# Plugins
+[plugins]
+search = true
+
+# Extensions
+[extensions]
+admonition = true
+attr_list = true
+def_list = true
+footnotes = true
+md_in_html = true
+toc = { permalink = true }
+
+[extensions.pymdownx]
+arithmatex = { generic = true }
+betterem = { smart_enable = "all" }
+caret = true
+details = true
+highlight = { anchor_linenums = true }
+inlinehilite = true
+keys = true
+mark = true
+smartsymbols = true
+superfences = true
+tabbed = { alternate_style = true }
+tasklist = { custom_checkbox = true }
+tilde = true
+
+# Navigation
+[[nav]]
+title = "Home"
+path = "index.md"
+
+[[nav]]
+title = "Getting Started"
+path = "getting-started.md"
+
+[[nav]]
+title = "API Reference"
+path = "api-reference.md"
+
+[[nav]]
+title = "Examples"
+path = "examples.md"
+
+[[nav]]
+title = "Changelog"
+path = "changelog.md"
