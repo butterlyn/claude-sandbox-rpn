@@ -14,13 +14,15 @@ Example
 
 from rpn_experimental.exceptions import RPNError
 from rpn_experimental.operators import BinaryOperator, UnaryOperator
-from rpn_experimental.solver import solve_rpn
+from rpn_experimental.solver import solve_rpn, solve_rpn_safe, validate_expression
 
 __all__ = [
     "BinaryOperator",
     "RPNError",
     "UnaryOperator",
     "solve_rpn",
+    "solve_rpn_safe",
+    "validate_expression",
 ]
 
 __version__ = "0.1.0"

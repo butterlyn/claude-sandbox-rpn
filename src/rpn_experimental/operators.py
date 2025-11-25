@@ -21,6 +21,10 @@ else:
     class StrEnum(str, Enum):  # type: ignore[no-redef]
         """A string enumeration."""
 
+        def __str__(self) -> str:
+            """Return the string value of the enum member."""
+            return str(self.value)
+
 
 class BinaryOperator(StrEnum):
     """Binary operators that operate on two operands.
